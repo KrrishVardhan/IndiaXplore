@@ -658,7 +658,7 @@
                 id="apiKey" 
                 class="api-key-input" 
                 placeholder="Enter your NewsAPI key here..."
-                value="5acde9c9a0ad44a384ab5a709b7418ba"
+                value="add your API key here" <!-- the NEWS API key comes here -->
             >
             <button id="fetchNews" class="fetch-btn">Get Latest News</button>
         </div>
@@ -711,7 +711,6 @@
             
             try {
                 
-                // Use the BEST endpoint you discovered! 🎉
                 const endpoint = `https://newsapi.org/v2/everything?sources=the-times-of-india&apiKey=${apiKey}`;
                 
                 const response = await fetch(endpoint);
