@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiaXplore News</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geo:ital@0;1&family=Geologica:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* News Page Specific Styles */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card);
+            color: var(--card-foreground);
+            border-radius: 0;
+            padding: calc(var(--spacing) * 6);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: calc(var(--spacing) * 8);
+            padding: calc(var(--spacing) * 8) 0;
+            border-bottom: 3px double var(--border);
+            background: var(--muted);
+        }
+
+        .newspaper-masthead {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .masthead-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: calc(var(--spacing) * 4);
+            padding-bottom: calc(var(--spacing) * 2);
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted-foreground);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .date-info {
+            font-weight: 600;
+        }
+
+        .edition-info {
+            background: var(--accent);
+            color: var(--accent-foreground);
+            padding: 4px 8px;
+            border-radius: 0;
+            font-size: 10px;
+        }
+
+        .main-title h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            font-weight: 900;
+            margin: calc(var(--spacing) * 4) 0;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .title-primary {
+            color: var(--primary);
+        }
+
+        .title-x {
+            color: var(--destructive);
+            font-style: italic;
+            position: relative;
+            margin: 0 4px;
+        }
+
+        .title-subtitle {
+            display: block;
+            font-size: 0.4em;
+            color: var(--muted-foreground);
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-top: calc(var(--spacing) * 2);
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+            padding-top: calc(var(--spacing) * 2);
+        }
+
+        .masthead-tagline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: calc(var(--spacing) * 4);
+            padding-top: calc(var(--spacing) * 3);
+            border-top: 1px solid var(--border);
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--muted-foreground);
+            font-size: 14px;
+            font-family: var(--font-serif);
+        }
+
+        .breaking-badge {
+            display: flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
+        }
+
+        .breaking-text {
+            background: var(--destructive);
+            color: var(--destructive-foreground);
+            padding: 4px 8px;
+            border-radius: 0;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 6) 0;
+            gap: calc(var(--spacing) * 4);
+        }
+
+        .section-line {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--foreground);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0 calc(var(--spacing) * 4);
+            background: var(--background);
+            white-space: nowrap;
+        }        .controls {
+            display: none;
+            gap: calc(var(--spacing) * 4);
+            margin-bottom: calc(var(--spacing) * 8);
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .api-key-input {
+            padding: calc(var(--spacing) * 3);
+            border: 1px solid var(--input);
+            border-radius: 0;
+            font-size: 14px;
+            min-width: 300px;
+            transition: all 0.2s ease;
+            background: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-mono);
+        }
+
+        .api-key-input:focus {
+            outline: none;
+            border-color: var(--ring);
+            box-shadow: 0 0 0 3px var(--ring);
+        }
+
+        .fetch-btn, .filter-btn {
+            padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+            background: var(--primary);
+            color: var(--primary-foreground);
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .fetch-btn:hover, .filter-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-btn {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+            padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5);
+            font-size: 14px;
+            border-radius: 0;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn:hover {
+            background: var(--accent);
+            color: var(--accent-foreground);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: calc(var(--spacing) * 3);
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: calc(var(--spacing) * 8);
+            padding: calc(var(--spacing) * 6);
+            background: var(--muted);
+            border-radius: 0;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .loading {
+            text-align: center;
+            color: var(--muted-foreground);
+            font-size: 16px;
+            margin: calc(var(--spacing) * 10) 0;
+            padding: calc(var(--spacing) * 8);
+            background: var(--card);
+            border-radius: 0;
+            border: 2px dashed var(--border);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--muted);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: calc(var(--spacing) * 3);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: calc(var(--spacing) * 6);
+            margin-top: calc(var(--spacing) * 8);
+        }
+
+        .news-card {
+            background: var(--card);
+            color: var(--card-foreground);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .news-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 1;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: var(--muted);
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: calc(var(--spacing) * 6);
+            position: relative;
+        }
+
+        .news-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--foreground);
+            margin-bottom: calc(var(--spacing) * 3);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .news-title:hover {
+            color: var(--primary);
+        }
+
+        .news-description {
+            color: var(--muted-foreground);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: calc(var(--spacing) * 4);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-family: var(--font-sans);
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--muted-foreground);
+            margin-bottom: calc(var(--spacing) * 4);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: calc(var(--spacing) * 2);
+            border-bottom: 1px dotted var(--border);
+        }
+
+        .news-source {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+            border-radius: 0;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary);
+            color: var(--primary-foreground);
+            text-decoration: none;
+            padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5);
+            border-radius: 0;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-link:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: var(--primary-foreground);
+            background: var(--destructive);
+        }
+
+        .news-link:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .error {
+            background: var(--destructive);
+            color: var(--destructive-foreground);
+            padding: calc(var(--spacing) * 4);
+            border-radius: 0;
+            text-align: center;
+            margin: calc(var(--spacing) * 5) 0;
+            border: 1px solid var(--border);
+        }
+
+        .stats {
+            text-align: center;
+            color: var(--muted-foreground);
+            margin: calc(var(--spacing) * 6) 0;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: calc(var(--spacing) * 4);
+            background: var(--muted);
+            border-radius: 0;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: calc(var(--spacing) * 4);
+            }
+            
+            .container {
+                padding: calc(var(--spacing) * 6);
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: calc(var(--spacing) * 3);
+            }
+            
+            .api-key-input {
+                min-width: 100%;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: calc(var(--spacing) * 4);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-controls {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: calc(var(--spacing) * 2);
+            }
+            
+            .filter-btn {
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-Dark text-Primary dark">
+    <a href="index.html#Project">
+        <button id="map-redirect" class="bg-Foreground">
+            Map
+        </button>
+    </a>
+
+    <nav class="navbar navbar-expand-lg bg-Dark" id="nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fs-3" href="index.html">
+                <span><img src="assets/IndiaXplore-logo-dark.png" alt="" id="logo"></span>
+                <span class="text-Primary">India</span><span class="x text-Muted">X</span><span
+                    class="text-Primary">plore</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse text-Primary bg-Dark">
+                <ul class="navbar-nav me-auto mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html#Project">Map</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html#Details">Explore</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="NEWS-page.html">News</a>
+                    </li>
+                </ul>
+                <form class="d-flex bg-Dark" role="search" id="search">
+                    <!-- Theme Toggle Switch -->
+                    <div class="theme-switch-wrapper me-2">
+                        <label class="theme-switch" for="themeToggle">
+                            <input type="checkbox" id="themeToggle" />
+                            <div class="slider">
+                                <i class="bi bi-moon-fill moon-icon"></i>
+                                <i class="bi bi-sun-fill sun-icon text-Primary"></i>
+                            </div>
+                        </label>
+                    </div>
+                    <input id="selectedstates" list="states" class="form-control nav-search rounded-0" type="search"
+                        placeholder="Search" aria-label="Search" autocomplete="off" />
+                    <datalist id="states">
+                        <option value="Andhra Pradesh">
+                        <option value="Arunachal Pradesh">
+                        <option value="Assam">
+                        <option value="Bihar">
+                        <option value="Chhattisgarh">
+                        <option value="Goa">
+                        <option value="Gujarat">
+                        <option value="Haryana">
+                        <option value="Himachal Pradesh">
+                        <option value="Jharkhand">
+                        <option value="Karnataka">
+                        <option value="Kerala">
+                        <option value="Madhya Pradesh">
+                        <option value="Maharashtra">
+                        <option value="Manipur">
+                        <option value="Meghalaya">
+                        <option value="Mizoram">
+                        <option value="Nagaland">
+                        <option value="Odisha">
+                        <option value="Punjab">
+                        <option value="Rajasthan">
+                        <option value="Sikkim">
+                        <option value="Tamil Nadu">
+                        <option value="Telangana">
+                        <option value="Tripura">
+                        <option value="Uttar Pradesh">
+                        <option value="Uttarakhand">
+                        <option value="West Bengal">
+                        <option value="Andaman and Nicobar Islands">
+                        <option value="Chandigarh">
+                        <option value="Dadra and Nagar Haveli and Daman and Diu">
+                        <option value="Delhi">
+                        <option value="Jammu and Kashmir">
+                        <option value="Ladakh">
+                        <option value="Lakshadweep">
+                        <option value="Puducherry">
+                    </datalist>
+                    <button class="btn nav-search" type="submit" style="background-color: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); border-radius: 0;"><i
+                            class="bi bi-search fs-5 text-Secondary"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas Navigation -->
+    <div class="offcanvas offcanvas-end bg-Dark text-Primary" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header bg-Dark">
+            <h5 class="offcanvas-title text-Primary">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body bg-Dark">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active text-Primary" aria-current="page" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-Primary" aria-current="page" href="index.html#Project">Map</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-Primary" aria-current="page" href="index.html#Details">Explore</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-Primary" aria-current="page" href="NEWS-page.html">News</a>
+                </li>
+            </ul>
+            <form class="d-flex bg-Dark" role="search" id="search-mobile">
+                <input id="selectedstates-mobile" list="states" class="form-control me-2 rounded-0 bg-Dark text-Primary" type="search"
+                    placeholder="Search" aria-label="Search" autocomplete="off" />
+                <datalist id="states" class="bg-Dark">
+                    <option value="Andhra Pradesh">
+                    <option value="Arunachal Pradesh">
+                    <option value="Assam">
+                    <option value="Bihar">
+                    <option value="Chhattisgarh">
+                    <option value="Goa">
+                    <option value="Gujarat">
+                    <option value="Haryana">
+                    <option value="Himachal Pradesh">
+                    <option value="Jharkhand">
+                    <option value="Karnataka">
+                    <option value="Kerala">
+                    <option value="Madhya Pradesh">
+                    <option value="Maharashtra">
+                    <option value="Manipur">
+                    <option value="Meghalaya">
+                    <option value="Mizoram">
+                    <option value="Nagaland">
+                    <option value="Odisha">
+                    <option value="Punjab">
+                    <option value="Rajasthan">
+                    <option value="Sikkim">
+                    <option value="Tamil Nadu">
+                    <option value="Telangana">
+                    <option value="Tripura">
+                    <option value="Uttar Pradesh">
+                    <option value="Uttarakhand">
+                    <option value="West Bengal">
+                    <option value="Andaman and Nicobar Islands">
+                    <option value="Chandigarh">
+                    <option value="Dadra and Nagar Haveli and Daman and Diu">
+                    <option value="Delhi">
+                    <option value="Jammu and Kashmir">
+                    <option value="Ladakh">
+                    <option value="Lakshadweep">
+                    <option value="Puducherry">
+                </datalist>
+                <button class="btn nav-search" type="submit" style="background-color: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); border-radius: 0;"><i
+                        class="bi bi-search fs-5 text-Secondary"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="newspaper-masthead">
+                <div class="masthead-top">
+                    <span class="edition-info">Digital Edition • Free</span>
+                </div>
+                <div class="main-title">
+                    <h1>
+                        <span class="title-primary">India</span><span class="title-x">X</span><span class="title-primary">plore</span>
+                        <span class="title-subtitle">Daily</span>
+                    </h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input 
+                type="text" 
+                id="apiKey" 
+                class="api-key-input" 
+                placeholder="Enter your NewsAPI key here..."
+                value="5acde9c9a0ad44a384ab5a709b7418ba"
+            >
+            <button id="fetchNews" class="fetch-btn">Get Latest News</button>
+        </div>
+
+        <div class="section-header">
+            <div class="section-line"></div>
+            <h2 class="section-title">Latest Headlines</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="filter-controls">
+            <button class="filter-btn" onclick="filterNews('all')">All News</button>
+            <button class="filter-btn" onclick="filterNews('politics')">Political News</button>
+            <button class="filter-btn" onclick="filterNews('business')">Business</button>
+            <button class="filter-btn" onclick="filterNews('technology')">Technology</button>
+            <button class="filter-btn" onclick="filterNews('sports')">Sports</button>
+            <button class="filter-btn" onclick="filterNews('bollywood')">Entertainment</button>
+            <button class="filter-btn" onclick="filterNews('regional')">Regional News</button>
+            <button class="filter-btn" onclick="filterNews('international')">International</button>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <span>Fetching ALL Times of India news...</span>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+        
+        <div id="stats" class="stats"></div>
+        
+        <div id="newsContainer" class="news-grid"></div>
+    </div>
+
+    <script>
+        let allArticles = [];
+        let filteredArticles = [];
+
+        document.getElementById('fetchNews').addEventListener('click', fetchNews);
+
+        async function fetchNews() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            
+            if (!apiKey) {
+                showError('Please enter your NewsAPI key!');
+                return;
+            }
+
+            showLoading(true);
+            hideError();
+            
+            try {
+                
+                // Use the BEST endpoint you discovered! 🎉
+                const endpoint = `https://newsapi.org/v2/everything?sources=the-times-of-india&apiKey=${apiKey}`;
+                
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                if (data.status === 'ok' && data.articles) {
+                    allArticles = data.articles;
+                } else {
+                    throw new Error(data.message || 'Failed to fetch news');
+                }
+
+                filteredArticles = [...allArticles];
+                displayNews(filteredArticles);
+                
+            } catch (error) {
+                showError(`Error fetching news: ${error.message}`);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function filterNews(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                filteredArticles = [...allArticles];
+            } else {
+                filteredArticles = allArticles.filter(article => {
+                    const title = article.title.toLowerCase();
+                    const description = (article.description || '').toLowerCase();
+                    const content = title + ' ' + description;
+                    
+                    switch(category) {
+                        case 'politics':
+                            return content.includes('politics') || content.includes('government') || content.includes('minister') || content.includes('election') || content.includes('parliament') || content.includes('modi') || content.includes('bjp') || content.includes('congress');
+                        case 'business':
+                            return content.includes('business') || content.includes('economy') || content.includes('market') || content.includes('finance') || content.includes('stock') || content.includes('rupee') || content.includes('investment');
+                        case 'technology':
+                            return content.includes('technology') || content.includes('tech') || content.includes('digital') || content.includes('ai') || content.includes('smartphone') || content.includes('software') || content.includes('app');
+                        case 'sports':
+                            return content.includes('sport') || content.includes('football') || content.includes('hockey') || content.includes('badminton') || content.includes('tennis') || content.includes('olympics') || content.includes('athlete');
+                        case 'cricket':
+                            return content.includes('cricket') || content.includes('ipl') || content.includes('bcci') || content.includes('test match') || content.includes('t20') || content.includes('virat') || content.includes('dhoni');
+                        case 'bollywood':
+                            return content.includes('bollywood') || content.includes('actor') || content.includes('actress') || content.includes('film') || content.includes('movie') || content.includes('cinema') || content.includes('entertainment');
+                        case 'regional':
+                            return content.includes('regional') || content.includes('state') || content.includes('mumbai') || content.includes('delhi') || content.includes('bengaluru') || content.includes('chennai') || content.includes('kolkata');
+                        case 'international':
+                            return content.includes('international') || content.includes('world') || content.includes('global') || content.includes('usa') || content.includes('china') || content.includes('pakistan') || content.includes('foreign');
+                        default:
+                            return true;
+                    }
+                });
+            }
+            
+            displayNews(filteredArticles);
+        }
+
+        function displayNews(articles) {
+            const container = document.getElementById('newsContainer');
+            const stats = document.getElementById('stats');
+            
+            if (!articles || articles.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #666; font-size: 18px; margin: 40px 0;">No news articles found. Try fetching news first!</div>';
+                stats.textContent = '';
+                return;
+            }
+
+            stats.textContent = `Displaying ${articles.length} article${articles.length !== 1 ? 's' : ''} from Times of India`;
+
+            container.innerHTML = articles.map(article => {
+                const publishedDate = new Date(article.publishedAt).toLocaleDateString('en-IN', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                return `
+                    <div class="news-card">
+                        <img src="${article.urlToImage || 'https://via.placeholder.com/400x200/e8f4f8/6b7280?text=Times+of+India'}" 
+                             alt="News Image" 
+                             class="news-image"
+                             onerror="this.src='https://via.placeholder.com/400x200/e8f4f8/6b7280?text=Times+of+India'">
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-source">${article.source.name}</span>
+                                <span>${publishedDate}</span>
+                            </div>
+                            <h3 class="news-title">${article.title}</h3>
+                            <p class="news-description">${article.description || 'No description available.'}</p>
+                            <a href="${article.url}" target="_blank" class="news-link">Read Full Article →</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('error').style.display = 'none';
+        }
+
+        // Auto-fetch news on page load if API key is present
+        window.addEventListener('load', () => {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            if (apiKey) {
+                fetchNews();
+            }
+        });
+
+        // Theme switching functionality
+        function updateLogo() {
+            const isDark = document.body.classList.contains('dark');
+            const logo = document.getElementById('logo');
+            if (logo) {
+                logo.src = isDark ? 'assets/IndiaXplore-logo-dark.png' : 'assets/IndiaXplore-logo-light.png';
+            }
+        }
+
+        document.getElementById('themeToggle').addEventListener('change', function() {
+            document.body.classList.toggle('dark');
+            document.body.classList.toggle('light');
+            
+            const isDark = document.body.classList.contains('dark');
+            
+            if (isDark) {
+                document.body.classList.remove('bg-Light', 'text-Dark');
+                document.body.classList.add('bg-Dark', 'text-Primary');
+            } else {
+                document.body.classList.remove('bg-Dark', 'text-Primary');
+                document.body.classList.add('bg-Light', 'text-Dark');
+            }
+            
+            updateLogo();
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.className = savedTheme === 'dark' ? 'bg-Dark text-Primary dark' : 'bg-Light text-Dark light';
+        document.getElementById('themeToggle').checked = savedTheme === 'light';
+        updateLogo();
+
+        // Initialize first filter button as active
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.filter-btn').classList.add('active');
+        });
+    </script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

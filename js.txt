@@ -1,0 +1,170 @@
+<section id="Details">
+        <div class="my-5 col-9 border-1 border-secondary mx-auto">
+            <div class="upar-neeche card-header bg-white text-dark">
+                <h3 id="output" class="m-auto"></h3>
+            </div>
+
+            <ul id="tabs" class="nav nav-underline p-2 bg-body-tertiary">
+                <li class="nav-item">
+                    <a class="nav-link text-dark tabs active" href="#Status">Status</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark tabs" href="#Culture">Culture</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark tabs" href="#Weather">Weather</a>
+                </li>
+            </ul>
+            <div id="Status"
+                class="g-white text-dark d-flex flex-column flex-md-row justify-content-md-between">
+                <div class="col-12 col-md-6 text">
+                    <b>Area</b>
+                    <ul>
+                        <li><b>Total</b> <span id="area"></span>km<sup>2</sup> </li>
+                    </ul>
+                    <b>Population (2011)</b>
+                    <ul>
+                        <li><b>Total: </b> <span id="total"></span></li>
+                        <li><b>Urban: </b> <span id="urban"></span></li>
+                        <li><b>Rural: </b> <span id="rural"></span></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 pie">
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3a6ea5;"></div>
+                            <span class="legend-text text-dark">Rural Area</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #75b7ff;"></div>
+                            <span class="legend-text text-dark">Urban Area</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="Pie"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div id="Culture" class="card-body bg-white text-dark d-none">
+                <h5 id="cap"></h5>
+                <h5 id="Tree"></h5>
+                <h5><i class="bi bi-stars"></i> Famous Dishes:-</h5>
+                <p id="Foods"></p>
+                <h5>Description:</h5>
+                <p id="describe"></p>
+            </div>
+
+            <div id="Weather" class="card-body bg-white text-dark d-none">
+                <i>
+                    <p id="cityName" class="mx-3 text-secondary"></p>
+                </i>
+                <div class="temp d-flex align-items-center rounded-3 px-3">
+                    <div id="wIcon" class="weather-sir rounded-circle m-2 p-1 bg-gradient"></div>
+                    <p class="mb-0 fs-2 fw-bold">23°c</p>
+                </div>
+                <div id="moreDetails" class="m-3">
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-5">
+                            <div
+                                class="bg-light rounded-4 p-4 text-dark h-100 shadow-lg border border-secondary border-opacity-50 position-relative overflow-hidden">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient opacity-10"></div>
+                                <div class="position-relative">
+                                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                                        <i class="bi bi-thermometer-half me-2 fs-4"></i>
+                                        <span class="text-uppercase tracking-wide">Feels Like</span>
+                                    </h5>
+                                    <hr class="border-secondary border-opacity-50 my-3">
+                                    <h4 id="Feels" class="fw-bold fs-2 mb-0 text-shadow"></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-7">
+                            <div
+                                class="bg-light rounded-4 p-4 text-dark h-100 shadow-lg border border-secondary border-opacity-50 position-relative overflow-hidden">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient opacity-10"></div>
+                                <div class="position-relative">
+                                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                                        <span class="text-uppercase tracking-wide">Description</span>
+                                    </h5>
+                                    <hr class="border-secondary border-opacity-50 my-3">
+                                    <h4 id="DescriptionTemp" class="fw-bold fs-2 mb-0 text-shadow"></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-7">
+                            <div
+                                class="bg-light rounded-4 p-4 text-dark h-100 shadow-lg border border-secondary border-opacity-50 position-relative overflow-hidden">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient opacity-10"></div>
+                                <div class="position-relative">
+                                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                                        <i class="bi bi-moisture me-2 fs-4"></i>
+                                        <span class="text-uppercase tracking-wide">Humidity</span>
+                                    </h5>
+                                    <hr class="border-secondary border-opacity-50 my-3">
+                                    <h4 id="Humidity" class="fw-bold fs-2 mb-0 text-shadow"></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-5">
+                            <div
+                                class="bg-light rounded-4 p-4 text-dark h-100 shadow-lg border border-secondary border-opacity-50 position-relative overflow-hidden">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient opacity-10"></div>
+                                <div class="position-relative">
+                                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                                        <i class="bi bi-wind me-2 fs-4"></i>
+                                        <span class="text-uppercase tracking-wide">Wind Speed</span>
+                                    </h5>
+                                    <hr class="border-secondary border-opacity-50 my-3">
+                                    <h4 id="Wind" class="fw-bold fs-2 mb-0 text-shadow"></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-5">
+                            <div
+                                class="bg-success rounded-4 p-4 text-light h-100 shadow-lg border border-success border-opacity-25 position-relative overflow-hidden bg-gradient">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10"></div>
+                                <div class="position-relative">
+                                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                                        <i class="bi bi-sunrise me-2 fs-4"></i>
+                                        <span class="text-uppercase tracking-wide">Sunrise</span>
+                                    </h5>
+                                    <hr class="border-light border-opacity-50 my-3">
+                                    <h4 id="Sunrise" class="fw-bold fs-2 mb-0 text-shadow"></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-7">
+                            <div
+                                class="bg-success rounded-4 p-4 text-light h-100 shadow-lg border border-success border-opacity-25 position-relative overflow-hidden bg-gradient">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10"></div>
+                                <div class="position-relative">
+                                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                                        <i class="bi bi-sunset me-2 fs-4"></i>
+                                        <span class="text-uppercase tracking-wide">Sunset</span>
+                                    </h5>
+                                    <hr class="border-light border-opacity-50 my-3">
+                                    <h4 id="Sunset" class="fw-bold fs-2 mb-0 text-shadow"></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upar-neeche card-footer text-dark border-2 border-dark bg-white">
+                <i>Reference:
+                    <a id="refer" href="https://en.wikipedia.org/wiki/Rajasthan" target="_blank"
+                        rel="noopener noreferrer">
+                        Wikipedia
+                    </a>
+                </i>
+            </div>
+        </div>
+    </section>

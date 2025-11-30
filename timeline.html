@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeLine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter";
+        }
+
+        #time-line {
+            position: relative;
+            max-width: 1200px;
+            margin: 100px auto;
+        }
+
+        .block {
+            padding: 10px 50px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            perspective: 600px;
+            animation: fadein 0.5s linear forwards;
+
+            &:hover .text-box{
+                transform: rotateX(7deg);
+                box-shadow: 0px 0px 30px 10px #3a6ea5;
+            }
+        }
+
+        .text-box {
+            padding: 20px 30px;
+            background-color: white;
+            border: 5px solid #3a6ea5;
+            box-shadow: 0px 0px 5px #3a6ea5;
+            position: relative;
+            border-radius: 15px;
+            font-size: 15px;
+            transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes fadein {
+            0% {
+                opacity: 1;
+                transform: translateY(-30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        .block:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .block:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .block:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .block:nth-child(4) {
+            animation-delay: 3s;
+        }
+
+        .block:nth-child(5) {
+            animation-delay: 4s;
+        }
+
+        .block:nth-child(6) {
+            animation-delay: 5s;
+        }
+
+        .block:nth-child(7) {
+            animation-delay: 6s;
+        }
+
+        .block:nth-child(8) {
+            animation-delay: 7s;
+        }
+
+        .left-block {
+            left: 0;
+        }
+
+        .right-block {
+            left: 50%;
+        }
+
+        .right-block .point {
+            left: -20px;
+        }
+
+        .point {
+            height: 40px;
+            width: 40px;
+            background-color: #3a6ea5;
+            border-radius: 50%;
+            position: absolute;
+            right: -20px;
+            top: 32px;
+            box-shadow: 0px 0px 5px #3a6ea5;
+            z-index: 30;
+        }
+
+        #time-line::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 100%;
+            background-color: #3a6ea5;
+            top: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 5px #3a6ea5;
+            animation: moveline 3s linear forwards;
+        }
+
+        @keyframes moveline {
+            0% {
+                height: 0;
+            }
+
+            100% {
+                height: 100%;
+            }
+        }
+
+        .text-box h2 {
+            font-weight: 800;
+        }
+
+        .text-box small {
+            display: inline-block;
+            margin-bottom: 15px;
+            margin-top: 5px;
+        }
+
+        .left-arrows {
+            height: 0px;
+            width: 0px;
+            position: absolute;
+            top: 28px;
+            z-index: 10;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 15px solid #3a6ea5;
+            right: -15px;
+        }
+
+        .right-arrows {
+            height: 0px;
+            width: 0px;
+            position: absolute;
+            top: 28px;
+            z-index: 10;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-right: 15px solid #3a6ea5;
+            left: -15px;
+        }
+
+        @media screen and (max-width: 600px) {
+            #time-line {
+                margin: 50px auto;
+            }
+
+            #time-line::after {
+                left: 31px
+            }
+
+            .block {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 25px;
+            }
+
+            .text-box {
+                font-size: 13px;
+            }
+
+            .text-box small {
+                margin-bottom: 10px;
+            }
+
+            .right-block {
+                left: 0;
+            }
+
+            .left-block .point,
+            .right-block .point {
+                left: 10px;
+            }
+
+            .left-arrows,
+            .right-arrows {
+                border-right: 15px solid #3a6ea5;
+                border-left: 0;
+                left: -15px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <form id="search-form" class="d-flex m-3" style="width: 20vw;">
+        <input type="number" name="state-id" id="state-id" max="36" placeholder="type state id"
+            class="form-control me-2 rounded-pill w-1">
+        <input type="submit" value="Search" class="btn btn-outline-dark rounded-pill">
+    </form>
+    <ol id="list"></ol>
+
+
+
+    <div id="time-line"></div>
+
+    </div>
+    <script>
+        document.getElementById('search-form').addEventListener('submit', search);
+        function search(e) {
+            e.preventDefault();
+            const id_no = document.getElementById("state-id").value
+            fetch(`event-fetch.php?sNO=${id_no}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.events && data.events.length > 0) {
+                        document.getElementById("time-line").innerHTML = '';
+                        data.events.forEach(event => {
+                            const isRight = event.eventID % 2 === 0;
+                            const blockClass = isRight ? 'right-block' : 'left-block';
+                            const arrowClass = isRight ? 'right-arrows' : 'left-arrows';
+
+                            let formattedYear;
+                            if (event.year < 0) {
+                                formattedYear = `${Math.abs(event.year)} BCE`;
+                            } else if (event.year <= 1500) {
+                                formattedYear = `${event.year} CE`;
+                            } else {
+                                formattedYear = event.year;
+                            }
+
+                            const eventHTML = `
+                        <div class="block ${blockClass}">
+                            <div class="point"></div>
+                            <div class="text-box">
+                                <h2 class="Title">${event.title}</h2>
+                                <small class="year">${formattedYear}</small>
+                                <p>${event.description}</p>
+                                <span class="${arrowClass}"></span>
+                            </div>
+                        </div>
+                    `;
+                            document.getElementById("time-line").innerHTML += eventHTML;
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('events-list').innerHTML = '<li>Error loading events</li>';
+                });
+        }
+    </script>
+</body>
+
+</html>
