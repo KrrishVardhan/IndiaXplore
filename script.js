@@ -48,8 +48,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    const API_KEY = "4ce5d0fb66d6d53a4163f8f530a1783e";
-    const API_URL = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+    const API_KEY = "add your API key here"; // add ypur API key here
+    const API_URL = "add your URL here"; // add the OpenWeather API url here
 
     // Weather Elements
     const temp = document.querySelector(".temp");
